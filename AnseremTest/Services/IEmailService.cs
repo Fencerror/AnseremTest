@@ -4,6 +4,6 @@ namespace AnseremTest.Services
 {
     public interface IEmailService
     {
-        Task ProcessEmail(ICreateMailRequest request);
+        Task<Mail> ProcessEmail(ICreateMailRequest request);
     }
 }

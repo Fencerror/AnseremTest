@@ -23,9 +23,9 @@ namespace AnseremTest.Controllers
 
             try
             {
-                await _emailService.ProcessEmail(request);
+                var result = await _emailService.ProcessEmail(request);
 
-                return Ok();
+                return Ok(result);
             }
             catch (ArgumentException exception)
             {

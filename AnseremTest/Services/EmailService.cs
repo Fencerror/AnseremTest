@@ -20,7 +20,7 @@ namespace AnseremTest.Services
             _emailPublisher = emailPublisher;
         }
 
-        public async Task ProcessEmail(ICreateMailRequest request)
+        public async Task<Mail> ProcessEmail(ICreateMailRequest request)
         {
             if (request is null)
                 throw new ArgumentNullException("request");
@@ -36,7 +36,7 @@ namespace AnseremTest.Services
             foreach (var rule in domainRules.Values)
             {
                 var hasExclude = false;
-                foreach (var excludedAddress in rule.DisabledAdresses)
+                foreach (var excludedAddress in rule.DisabledAdresses) //проверяем наличие ненужных
                 {
                     if (ContainsAddress(originalRecipients, excludedAddress))
                     {
@@ -45,7 +45,7 @@ namespace AnseremTest.Services
                     }
                 }
 
-                if (hasExclude)
+                if (hasExclude) //при наличии исключаем
                 {
                     var remainingAddresses = new List<MailAddress>();
                     foreach (var address in copyAddresses)
@@ -60,7 +60,7 @@ namespace AnseremTest.Services
                     continue;
                 }
 
-                foreach (var address in rule.EnabledAdresses)
+                foreach (var address in rule.EnabledAdresses) //добавляем нужных получателей
                 {
                     if (!ContainsAddress(toAddresses, address) && !ContainsAddress(copyAddresses, address))
                     {
@@ -81,6 +81,7 @@ namespace AnseremTest.Services
             };
 
             await _emailPublisher.PublishAsync(result);
+            return result;
         }
 
         private static List<MailAddress> ParseAddresses(string? value, string parameterName)

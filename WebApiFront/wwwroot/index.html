@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Новое письмо</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/script.js" defer></script>
+</head>
+<body class="page">
+    <header class="page-header">
+        <div class="brand">
+            <h1>Новое письмо</h1>
+        </div>
+    </header>
+
+    <main class="mail-panel">
+        <div class="section-heading">
+            <h2>Форма</h2>
+            <p>Заполните поля и отправьте письмо на обработку.</p>
+        </div>
+        <form id="emailForm">
+            <div class="fields">
+                <div class="field field-wide">
+                    <label for="from">From</label>
+                    <input id="from" name="from" type="email" placeholder="sender@example.com" autocomplete="email" />
+                </div>
+                <div class="field field-wide">
+                    <label for="to">To</label>
+                    <input id="to" name="to" type="text" placeholder="employee@alfa.com; colleague@vtb.ru;" spellcheck="false" />
+                </div>
+                <div class="field">
+                    <label for="copy">Copy</label>
+                    <input id="copy" name="copy" type="text" placeholder="manager@example.com" spellcheck="false" />
+                </div>
+                <div class="field">
+                    <label for="blindCopy">BlindCopy</label>
+                    <input id="blindCopy" name="blindCopy" type="text" placeholder="hidden@example.com" spellcheck="false" />
+                </div>
+                <div class="field field-wide">
+                    <label for="title">Title</label>
+                    <input id="title" name="title" type="text" placeholder="Тема письма" />
+                </div>
+                <div class="field field-wide">
+                    <label for="body">Body</label>
+                    <textarea id="body" name="body" rows="5" placeholder="Cообщение..."></textarea>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button id="submitButton" class="button primary" type="submit">Обработать письмо</button>
+                <button id="resetButton" class="button secondary" type="reset">Очистить</button>
+            </div>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <aside class="rules-panel" aria-labelledby="rulesTitle">
+        <h2 id="rulesTitle">Правила копии</h2>
+        <ul class="rules">
+            <li><strong>alfa.com</strong><span>1 адрес</span></li>
+            <li><strong>tbank.ru</strong><span>2 адреса</span></li>
+            <li><strong>vtb.ru</strong><span>1 адрес</span></li>
+        </ul>
+        <p class="hint">Если в To или Copy есть адрес из списка исключений, дополнительные адреса для этого домена не добавляются в копию, а те, что уже есть в ней, удаляются.</p>
+        <button id="exampleButton" class="button secondary" type="button">Заполнить пример</button>
+    </aside>
+
+    <footer class="page-footer">
+        <span>AnseremTest</span>
+    </footer>
+</body>
+</html>
