@@ -6,3 +6,4 @@ namespace AnseremTest.Repository
     {
         Dictionary<string, Mail.DomainRules> GetDomainsRules(List<string> domains);
     }
+}

@@ -20,7 +20,7 @@ namespace AnseremTest.Services
                 throw new ArgumentNullException("mail");
 
             // Заглушка RabbitMQ.
-            _logger.LogInformation("RabbitMQ stub: To={To}; Copy={Copy}", mail.To, mail.Copy);
+            _logger.LogInformation("RabbitMQ: To={To}; Copy={Copy}", mail.To, mail.Copy);
             return Task.CompletedTask;
         }
     }
