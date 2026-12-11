@@ -35,9 +35,10 @@ namespace AnseremTest.Repository
         };
 
 
-        public Dictionary<string, Mail.DomainRules> GetDomainsRules(IEnumerable<string> domains)
+        public Dictionary<string, Mail.DomainRules> GetDomainsRules(List<string> domains)
         {
-            ArgumentNullException.ThrowIfNull(domains);
+            if (domains is null)
+                throw new ArgumentNullException("domains is null");
 
             var query = _domainRules.Where(rule => domains.Contains(rule.Key));
 
@@ -51,4 +52,3 @@ namespace AnseremTest.Repository
                 StringComparer.OrdinalIgnoreCase);
         }
     }
-}

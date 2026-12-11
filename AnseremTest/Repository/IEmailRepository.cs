@@ -4,6 +4,5 @@ namespace AnseremTest.Repository
 {
     public interface IEmailRepository
     {
-        Dictionary<string, Mail.DomainRules> GetDomainsRules(IEnumerable<string> domains);
+        Dictionary<string, Mail.DomainRules> GetDomainsRules(List<string> domains);
     }
-}

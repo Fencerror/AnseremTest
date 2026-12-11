@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using AnseremTest.Models;
 using AnseremTest.Services;
-namespace AnseremTest.Controllers
 
+namespace AnseremTest.Controllers
 {
     public class EmailController : Controller
     {
@@ -13,15 +13,24 @@ namespace AnseremTest.Controllers
             _emailService = emailService;
         }
 
-        [Route("api/mail/create")]
-        public async Task<IActionResult> CreateMail(ICreateMailRequest request)
+        [HttpPost("api/mail/create")]
+        public async Task<IActionResult> CreateMail([FromBody] CreateMailRequest? request)
         {
             if (request is null)
+            {
                 return BadRequest();
+            }
 
-            await _emailService.ProcessEmail(request);
+            try
+            {
+                await _emailService.ProcessEmail(request);
 
-            return Ok();
+                return Ok();
+            }
+            catch (ArgumentException exception)
+            {
+                return BadRequest(new { error = exception.Message });
+            }
         }
     }
 }
